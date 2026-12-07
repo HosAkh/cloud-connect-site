@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support | Cloud Connect Files</title>
+  <style>
+    :root { --bg:#0F1115; --card:#1B1E25; --text:#F3F5F9; --muted:#C2C8D3; --accent:#A3B5FF; --border:rgba(255,255,255,0.1); }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    main { max-width:720px; margin:0 auto; padding:56px 24px 80px; }
+    h1 { font-size:32px; letter-spacing:-0.02em; margin:0 0 8px; }
+    .meta { color:#8B93A3; font-size:15px; margin-bottom:28px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:24px; margin-bottom:20px; }
+    h2 { font-size:19px; margin:0 0 10px; }
+    p, li { color:var(--muted); }
+    p { margin:0 0 12px; }
+    p:last-child { margin-bottom:0; }
+    ol { margin:8px 0 12px; padding-left:20px; }
+    li { margin-bottom:6px; }
+    code { background:rgba(255,255,255,0.08); padding:2px 6px; border-radius:6px; font-size:13px; color:var(--text); }
+    a { color:var(--accent); text-decoration:none; font-weight:600; }
+    a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="index.html">&larr; Cloud Connect Files</a></p>
+    <h1>Support</h1>
+    <p class="meta">Help for Cloud Connect Files on iPhone</p>
+
+    <div class="card">
+      <h2>Contact support</h2>
+      <p>Email <a href="mailto:hossein@sculp.app">hossein@sculp.app</a> with your iOS version, the storage service you are connecting to (AWS S3, Azure Blob Storage or Google Drive), and any error message shown in the app.</p>
+    </div>
+
+    <div class="card">
+      <h2>AWS S3 &amp; S3-compatible storage</h2>
+      <p>Use an IAM user with read and list permissions: <code>s3:ListAllMyBuckets</code>, <code>s3:ListBucket</code> and <code>s3:GetObject</code>. Cloud Connect Files is read-only and never uploads, renames or deletes objects.</p>
+      <p>For Cloudflare R2, Backblaze B2, DigitalOcean Spaces or MinIO, open <strong>Advanced &amp; S3-compatible settings</strong> and enter your custom HTTPS endpoint. For MinIO, turn on <strong>Use path-style URLs</strong> (and allow unencrypted HTTP only for a trusted local network server).</p>
+    </div>
+
+    <div class="card">
+      <h2>Azure Blob Storage</h2>
+      <p>Paste a full SAS URL or Azure connection string into the top field and tap <strong>Fill in fields</strong> to populate the storage account name, container and token automatically. Read and list permissions (<code>rl</code>) are sufficient.</p>
+    </div>
+
+    <div class="card">
+      <h2>Google Drive</h2>
+      <p>You can connect with a read-only Bearer access token or your own Google iOS OAuth client ID:</p>
+      <ol>
+        <li>Open <code>console.cloud.google.com</code> and enable the <strong>Google Drive API</strong>.</li>
+        <li>Configure the <strong>OAuth consent screen</strong> (External) and add your Gmail address under <strong>Test users</strong>.</li>
+        <li>Open <strong>APIs &amp; Services &gt; Credentials &gt; Create Credentials &gt; OAuth client ID</strong>.</li>
+        <li>Choose <strong>iOS</strong>, enter bundle ID <code>app.clouddeck.ios</code>, and paste the client ID in the app.</li>
+      </ol>
+      <p>While a Google Cloud project is in Testing mode, Google expires refresh tokens after 7 days. Tap <strong>Sign in again</strong> in the account editor whenever prompted.</p>
+    </div>
+
+    <div class="card">
+      <h2>Managing cache and deleting data</h2>
+      <p><strong>Preview cache:</strong> Clear temporary preview files anytime from <strong>Accounts &amp; security &gt; Storage &gt; Clear cache</strong> without affecting offline copies in the Saved tab.</p>
+      <p><strong>Deleting accounts and keys:</strong> Open <strong>Accounts &amp; security</strong>, tap an account and choose <strong>Delete account</strong> to erase its keys or OAuth tokens from this iPhone's Keychain. Delete accounts before removing the app from your iPhone, because iOS can retain Keychain entries after uninstall. To revoke access remotely, remove the app in your Google Account third-party connections or rotate your AWS or Azure keys.</p>
+    </div>
+  </main>
+</body>
+</html>
