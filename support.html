@@ -36,18 +36,18 @@
 
     <div class="card">
       <h2>AWS S3 &amp; S3-compatible storage</h2>
-      <p>Use an IAM user with read and list permissions: <code>s3:ListAllMyBuckets</code>, <code>s3:ListBucket</code> and <code>s3:GetObject</code>. Cloud Connect Files is read-only and never uploads, renames or deletes objects.</p>
+      <p>Use an IAM user with read and list permissions: <code>s3:ListAllMyBuckets</code>, <code>s3:ListBucket</code> and <code>s3:GetObject</code>. To upload, also allow <code>s3:PutObject</code> and turn on uploads for the account. Cloud Connect Files never renames or deletes objects, and an upload never replaces an existing one.</p>
       <p>For Cloudflare R2, Backblaze B2, DigitalOcean Spaces or MinIO, open <strong>Advanced &amp; S3-compatible settings</strong> and enter your custom HTTPS endpoint. For MinIO, turn on <strong>Use path-style URLs</strong> (and allow unencrypted HTTP only for a trusted local network server).</p>
     </div>
 
     <div class="card">
       <h2>Azure Blob Storage</h2>
-      <p>Paste a full SAS URL or Azure connection string into the top field and tap <strong>Fill in fields</strong> to populate the storage account name, container and token automatically. Read and list permissions (<code>rl</code>) are sufficient.</p>
+      <p>Paste a full SAS URL or Azure connection string into the top field and tap <strong>Fill in fields</strong> to populate the storage account name, container and token automatically. Read and list permissions (<code>rl</code>) are enough to view files. To upload, also allow create and write (<code>cw</code>).</p>
     </div>
 
     <div class="card">
       <h2>Google Drive</h2>
-      <p>You can connect with a read-only Bearer access token or your own Google iOS OAuth client ID:</p>
+      <p>You can connect with a Bearer access token or your own Google iOS OAuth client ID:</p>
       <ol>
         <li>Open <code>console.cloud.google.com</code> and enable the <strong>Google Drive API</strong>.</li>
         <li>Configure the <strong>OAuth consent screen</strong> (External) and add your Gmail address under <strong>Test users</strong>.</li>
@@ -55,6 +55,12 @@
         <li>Choose <strong>iOS</strong>, enter bundle ID <code>app.clouddeck.ios</code>, and paste the client ID in the app.</li>
       </ol>
       <p>While a Google Cloud project is in Testing mode, Google expires refresh tokens after 7 days. Tap <strong>Sign in again</strong> in the account editor whenever prompted.</p>
+    </div>
+
+    <div class="card">
+      <h2>Sharing with your team</h2>
+      <p>Everyone needs an iPhone signed in to iCloud with Cloud Connect Files installed. Open <strong>Accounts &amp; security &gt; Team</strong>, tap <strong>Invite people</strong>, then share an S3 or Azure account or a single bucket. Google Drive accounts can't be shared here, so use Google Drive's own sharing.</p>
+      <p>If someone leaves, remove them from the team and replace the key with your storage provider.</p>
     </div>
 
     <div class="card">
